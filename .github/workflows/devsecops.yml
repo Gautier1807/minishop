@@ -74,3 +74,18 @@ jobs:
           curl -sI http://localhost:8080/ | grep -i "x-content-type-options: nosniff"
           curl -sI http://localhost:8080/ | grep -i "x-frame-options"
           ! curl -sI http://localhost:8080/ | grep -iE "^server: nginx/"
+
+      - name: Connexion a GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publier l'image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker tag "$IMAGE:${{ github.sha }}" "$IMAGE:latest"
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"

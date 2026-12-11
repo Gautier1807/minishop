@@ -1,4 +1,4 @@
-FROM nginxinc/nginx-unprivileged:1.29-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY index.html contact.html /usr/share/nginx/html/
 COPY css /usr/share/nginx/html/css
